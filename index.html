@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizito Land and Properties</title>
+    
+    <!-- Importing Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-color: #C5A059; /* Gold */
+            --secondary-color: #0F172A; /* Deep Navy */
+            --bg-light: #F8F9FA;
+            --text-dark: #333333;
+            --text-light: #F4F4F4;
+            --transition-speed: 0.3s;
+        }
+
+        /* --- Reset & Base Styles --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition-speed); }
+        ul { list-style: none; }
+
+        /* --- Video Header Section --- */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5));
+            z-index: -1;
+        }
+
+        .header-content {
+            z-index: 1;
+            padding: 0 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+        }
+
+        .welcome-message h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+        }
+
+        nav a {
+            color: var(--text-light);
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover { color: var(--primary-color); }
+        nav a:hover::after { width: 100%; }
+
+        /* --- Section Styling --- */
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* --- Animation Classes --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* --- About Section --- */
+        #about { text-align: center; background-color: #fff; }
+        #about p { max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #555; }
+
+        /* --- Properties Grid --- */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 220px; /* Increased height for better view */
+            object-fit: cover;
+        }
+
+        .property-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .property-details h4 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+        .property-details p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .btn {
+            align-self: flex-start;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* --- Contact & Location --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info, .location-info {
+            flex: 1 1 300px;
+        }
+
+        .contact-info h4, .location-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .contact-item { margin-bottom: 15px; display: flex; align-items: center; }
+        .contact-icon { margin-right: 15px; color: var(--primary-color); font-size: 1.2rem; }
+
+        /* --- Map Styling --- */
+        .map-wrapper {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Keyframes --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Mobile --- */
+        @media(max-width: 768px){
+            h1 { font-size: 2.2rem; }
+            .welcome-message h2 { font-size: 1.4rem; }
+            nav {
+                display: flex;
+                flex-direction: column;
+                border-radius: 15px;
+                padding: 20px;
+                background: rgba(0,0,0,0.6);
+            }
+            nav a { margin: 8px 0; }
+            .header-content { margin-top: 60px; }
+        }
+    </style>
+
+
+
+    <!-- HEADER WITH VIDEO BACKGROUND -->
+    <header>
+        <video class="video-bg" autoplay="" muted="" loop="" playsinline="" poster="https://picsum.photos/seed/realestate/1920/1080">
+            <source src="https://www.pexels.com/download/video/34006446/" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="overlay"></div>
+
+        <div class="header-content">
+            <h1>Kizito Land and Properties</h1>
+            
+            <div class="welcome-message">
+                <h2>Welcome to Kizito Land and Properties</h2>
+                <p>Your trusted partner in premium land and property deals.</p>
+            </div>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#properties">Properties</a>
+                <a href="#contact">Contact</a>
+                <a href="#location">Location</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home"></section>
+
+    <!-- ABOUT SECTION -->
+    <section class="content hidden" id="about">
+        <div class="section-title">
+            <h3>About Us</h3>
+        </div>
+        <p>Kizito Land and Properties is a leading real estate company dedicated to helping clients find their dream land and properties. With years of experience in the Ugandan market, we offer quality services with integrity, professionalism, and a deep understanding of property valuation.</p>
+    </section>
+
+    <!-- PROPERTIES SECTION (UPDATED IMAGES) -->
+    <section class="content hidden" id="properties">
+        <div class="section-title">
+            <h3>Our Properties</h3>
+        </div>
+        <div class="properties-grid">
+            <!-- Property 1: Land -->
+            <div class="property-card">
+                <!-- Image: Empty Land/Plot -->
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Land Plot" class="property-image">
+                <div class="property-details">
+                    <h4>Land Plot in City Center</h4>
+                    <p>Prime 50x50ft plot located in the heart of the city. Ready for title transfer. Perfect for residential or commercial development.</p>
+                    <button class="btn" onclick="showInterest('City Center Land')">View Details</button>
+                </div>
+            </div>
+
+            <!-- Property 2: Villa -->
+            <div class="property-card">
+                <!-- Image: Luxury Villa -->
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Beachside Villa" class="property-image">
+                <div class="property-details">
+                    <h4>Luxury Beachside Villa</h4>
+                    <p>Stunning 4-bedroom villa with panoramic sea views. Features a private pool and garden. Ideal for vacation or rental income.</p>
+                    <button class="btn" onclick="showInterest('Beachside Villa')">View Details</button>
+                </div>
+            </div>
+
+            <!-- Property 3: Family Home -->
+            <div class="property-card">
+                <!-- Image: Suburban Family Home -->
+                <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Suburban Home" class="property-image">
+                <div class="property-details">
+                    <h4>Suburban Family Home</h4>
+                    <p>Spacious 3-bedroom house in a quiet, secure neighborhood. Great for families seeking comfort and proximity to schools.</p>
+                    <button class="btn" onclick="showInterest('Suburban Home')">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & LOCATION SECTION (UPDATED MAP) -->
+    <section class="content hidden" id="contact">
+        <div class="section-title">
+            <h3>Contact &amp; Location</h3>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h4>Contact Us</h4>
+                <div class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <p>Email: info@kizitolandproperties.com</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <p>Phone: +256 700 123 456</p>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🕒</span>
+                    <p>Mon - Fri: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="location-info" id="location">
+                <h4>Our Location</h4>
+                <p style="margin-bottom: 15px;">Find us at 123 Land Avenue, Kampala. We're easily accessible and welcome visits from clients and partners.</p>
+                
+                <!-- Live Google Map of Kampala, Uganda -->
+                <div class="map-wrapper">
+                    <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=Kampala,Uganda&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen="">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Kizito Land and Properties. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="visibility: hidden; min-width: 250px; margin-left: -125px; background-color: #333; color: #fff; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 30px; font-size: 17px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-left: 5px solid var(--primary-color);">
+        Message here
+    </div>
+
+    <script>
+        // Scroll Animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+
+        // Smooth Scrolling
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if(targetSection){
+                    window.scrollTo({ top: targetSection.offsetTop, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Toast Function
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.style.visibility = "visible";
+            toast.style.animation = "fadein 0.5s, fadeout 0.5s 2.5s";
+            setTimeout(() => { 
+                toast.style.visibility = "hidden"; 
+                toast.style.animation = "";
+            }, 3000);
+        }
+
+        function showInterest(propertyName) {
+            showToast("Thank you for your interest in the " + propertyName + "! An agent will contact you soon.");
+        }
+    </script>
+
+<script src="./script.js"></script></body></html>
